@@ -168,6 +168,19 @@
   --tier-logo-height: clamp(2rem, 3.2vw, 2.6rem);
 }
 
+/* Discounts and in-kind help: quieter than any paid tier. */
+.tier-thanks {
+  --tier-accent: var(--line);
+  --tier-bar: 1px;
+  --tier-name-size: clamp(1.2rem, 2vw, 1.8rem);
+  --tier-slot-height: clamp(7rem, 10vw, 8.5rem);
+  --tier-cols: 2;
+  --tier-logo-height: clamp(1.8rem, 2.8vw, 2.3rem);
+}
+
+.tier-thanks .tier-name {
+  color: var(--text-muted);
+}
 .tier {
   display: grid;
   grid-template-columns: clamp(13rem, 28vw, 24rem) minmax(0, 1fr);
@@ -258,7 +271,8 @@
 
 @media (max-width: 520px) {
   .tier-supporter,
-  .tier-backer {
+  .tier-backer,
+  .tier-thanks {
     --tier-cols: 1;
   }
 }
@@ -352,5 +366,14 @@
 
   .tier-slot img {
     height: 3.25rem;
+  }
+
+  .tier-thanks .tier-slot {
+    min-height: 8rem;
+    gap: 1.25rem;
+  }
+
+  .tier-thanks .tier-slot img {
+    height: var(--tier-logo-height);
   }
 }
