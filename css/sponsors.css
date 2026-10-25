@@ -174,12 +174,27 @@
   --tier-bar: 1px;
   --tier-name-size: clamp(1.2rem, 2vw, 1.8rem);
   --tier-slot-height: clamp(7rem, 10vw, 8.5rem);
-  --tier-cols: 2;
+  --tier-cols: 3;
   --tier-logo-height: clamp(1.8rem, 2.8vw, 2.3rem);
 }
 
 .tier-thanks .tier-name {
   color: var(--text-muted);
+}
+
+.tier-thanks .tier-slot {
+  gap: 1.1rem;
+  padding: 1.5rem 1rem;
+}
+
+.tier-thanks .tier-slot-cta {
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+
+/* goBILDA's logo is stacked, so it needs more height to match the wordmarks. */
+.tier-thanks .tier-slot img[src*="gobilda"] {
+  height: calc(var(--tier-logo-height) * 1.9);
 }
 .tier {
   display: grid;
