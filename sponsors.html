@@ -21,7 +21,61 @@
   <link rel="stylesheet" href="css/sponsors.css?v=20261024-2">
 </head>
 <body class="subpage sponsors-page" data-page="sponsors">
-  <div id="site-header"></div>
+  <div id="site-header">
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="container navbar-content">
+      <a href="index.html" class="logo">
+        <img src="images/cu-robotics-logo.png" alt="" width="36" height="36">
+        <span class="logo-text">CU <span>Robotics</span></span>
+      </a>
+    <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="team.html">Leadership</a></li>
+        <li><a href="achievements.html">Timeline</a></li>
+        <li><a href="sponsors.html" class="active" aria-current="page">Sponsors</a></li>
+    </ul>
+      <div class="nav-cta">
+    <a href="https://discord.gg/Ym2kEbnNzg" target="_blank" rel="noopener" class="btn btn-outline btn-sm">
+      <img src="images/Icons/discord.svg" alt="">Join Discord
+    </a>
+      </div>
+      <button class="mobile-menu-btn" aria-label="Open navigation" aria-controls="mobile-menu" aria-expanded="false">
+        <img class="menu-icon-open" src="images/Icons/bars.svg" alt="">
+        <img class="menu-icon-close" src="images/Icons/xmark.svg" alt="">
+      </button>
+    </div>
+  </nav>
+  <nav id="mobile-menu" class="mobile-menu" aria-label="Mobile navigation" aria-hidden="true" inert>
+    <div class="mobile-menu-inner">
+    <ul class="mobile-nav-links">
+        <li>
+          <a href="index.html">Home</a>
+        </li>
+        <li>
+          <a href="team.html">Leadership</a>
+        </li>
+        <li>
+          <a href="achievements.html">Timeline</a>
+        </li>
+        <li>
+          <a href="sponsors.html" class="active" aria-current="page">Sponsors</a>
+        </li>
+    </ul>
+      <div class="mobile-cta">
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSfr1fjCq-EcG25cvdB_M74agJZroZQ0sKbubcRbbM5reN8n0Q/viewform" target="_blank" rel="noopener" class="btn btn-apply btn-lg">Register</a>
+        <a href="https://discord.gg/Ym2kEbnNzg" target="_blank" rel="noopener" class="btn btn-lg btn-icon" aria-label="Discord">
+          <img src="images/Icons/discord.svg" alt="">
+        </a>
+        <a href="https://www.instagram.com/curoboticsteam/" target="_blank" rel="noopener" class="btn btn-lg btn-icon" aria-label="Instagram">
+          <img src="images/Icons/instagram.svg" alt="">
+        </a>
+        <a href="https://www.youtube.com/@curoboticsteam" target="_blank" rel="noopener" class="btn btn-lg btn-icon" aria-label="YouTube">
+          <img src="images/Icons/youtube.svg" alt="">
+        </a>
+      </div>
+    </div>
+  </nav>
+  </div>
 
   <main id="main-content">
   <header class="sponsors-intro container">
@@ -106,11 +160,65 @@
 
   </main>
 
-  <div id="site-footer"></div>
+  <div id="site-footer">
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <img src="images/cu-robotics-logo.png" width="44" height="44" alt="">
+            <span>CU Robotics</span>
+          </div>
+          <p class="footer-tagline">The student-led ARC robotics team at the University of Colorado Boulder.</p>
+          <div class="footer-socials">
+    <a href="https://www.instagram.com/curoboticsteam/" target="_blank" rel="noopener" aria-label="Instagram">
+      <img src="images/Icons/instagram.svg" alt="">
+    </a>
+    <a href="https://discord.gg/Ym2kEbnNzg" target="_blank" rel="noopener" aria-label="Discord">
+      <img src="images/Icons/discord.svg" alt="">
+    </a>
+    <a href="https://www.youtube.com/@curoboticsteam" target="_blank" rel="noopener" aria-label="YouTube">
+      <img src="images/Icons/youtube.svg" alt="">
+    </a>
+  </div>
+        </div>
+        <div class="footer-nav-group">
+          <div class="footer-nav">
+            <h4 class="footer-heading">Pages</h4>
+            <ul class="footer-links">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="team.html">Leadership</a></li>
+              <li><a href="achievements.html">Timeline</a></li>
+              <li><a href="sponsors.html">Sponsors</a></li>
+            </ul>
+          </div>
+          <div class="footer-nav">
+            <h4 class="footer-heading">Get Involved</h4>
+            <ul class="footer-links">
+              <li><a href="https://docs.google.com/forms/d/e/1FAIpQLSfr1fjCq-EcG25cvdB_M74agJZroZQ0sKbubcRbbM5reN8n0Q/viewform" target="_blank" rel="noopener">Register</a></li>
+              <li><a href="https://discord.gg/Ym2kEbnNzg" target="_blank" rel="noopener">Discord</a></li>
+              <li><a href="https://www.arc-robotics.org/" target="_blank" rel="noopener">ARC Robotics</a></li>
+            </ul>
+          </div>
+          <div class="footer-nav">
+            <h4 class="footer-heading">Contact</h4>
+            <ul class="footer-links">
+              <li><a href="mailto:curobotics@colorado.edu">curobotics@colorado.edu</a></li>
+              <li><span>Idea Forge, CU Boulder</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copyright">&copy; 2026 CU Robotics</p>
+        <p class="footer-copyright"><a href="https://www.colorado.edu/" target="_blank" rel="noopener">University of Colorado Boulder</a></p>
+      </div>
+    </div>
+  </footer>
+  </div>
 
   <!-- Scripts -->
   <script src="js/site.js?v=20261003-1"></script>
-  <script src="js/components.js?v=20261003-2"></script>
   <script src="js/main.js?v=20260926-1"></script>
 </body>
 </html>
