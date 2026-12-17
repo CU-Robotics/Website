@@ -275,6 +275,8 @@
 
 .alliance-toggle {
   display: inline-flex;
+  justify-self: end;
+  width: max-content;
   padding: 4px;
   border: 1px solid var(--line-soft);
   border-radius: 999px;
