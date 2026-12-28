@@ -1,35 +1,26 @@
 /**
- * CU Robotics - Homepage interactions
- * The lineup's alliance toggle.
+ * CU Robotics - Homepage
+ * The hero shows a still of the robot, then swaps in the spinning version
+ * once it has loaded. Visitors who ask for reduced motion or data saving
+ * keep the still.
  */
 
 document.addEventListener('DOMContentLoaded', () => {
-  initAllianceToggle();
-});
+  const robot = document.querySelector('.hero-robot');
+  if (!robot) return;
 
-// Swaps the lineup between the blue and red alliance photos.
-function initAllianceToggle() {
-  const lineup = document.querySelector('.lineup');
-  if (!lineup) return;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (reducedMotion.matches || navigator.connection?.saveData) return;
 
-  const buttons = lineup.querySelectorAll('.alliance-toggle button');
-  const images = {
-    blue: lineup.querySelector('.lineup-img-blue'),
-    red: lineup.querySelector('.lineup-img-red')
-  };
+  const still = robot.src;
+  const spin = new Image();
+  spin.src = window.innerWidth <= 760 ? robot.dataset.spinSmall : robot.dataset.spin;
 
-  buttons.forEach(button => {
-    button.addEventListener('click', () => {
-      const alliance = button.dataset.alliance;
-      lineup.dataset.alliance = alliance;
-
-      buttons.forEach(other => {
-        other.setAttribute('aria-pressed', String(other === button));
-      });
-
-      Object.entries(images).forEach(([color, image]) => {
-        image?.toggleAttribute('aria-hidden', color !== alliance);
-      });
-    });
+  spin.addEventListener('load', () => {
+    if (!reducedMotion.matches) robot.src = spin.src;
   });
-}
+
+  reducedMotion.addEventListener('change', () => {
+    robot.src = reducedMotion.matches ? still : spin.src;
+  });
+});

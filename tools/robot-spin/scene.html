@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>Robot spin renderer</title>
+<script src="/three/build/three.min.js"></script>
+<script src="/three/examples/js/loaders/GLTFLoader.js"></script>
+<script src="/three/examples/js/loaders/DRACOLoader.js"></script>
+<script>
+// Used by render.js. Renders the model's surface normals and depth, which
+// draw.py turns into line art.
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+const scene = new THREE.Scene();
+const MODEL_SIZE = 4.6;
+
+const materials = {
+  normal: new THREE.MeshNormalMaterial({ flatShading: true, side: THREE.DoubleSide }),
+  // Depth packed into the red (high byte) and green (low byte) channels.
+  depth: new THREE.ShaderMaterial({
+    side: THREE.DoubleSide,
+    vertexShader: `
+      varying float depth;
+      void main() {
+        vec4 p = modelViewMatrix * vec4(position, 1.0);
+        depth = -p.z;
+        gl_Position = projectionMatrix * p;
+      }`,
+    fragmentShader: `
+      varying float depth;
+      void main() {
+        float v = clamp((depth - 3.0) / 14.0, 0.0, 1.0) * 255.0;
+        gl_FragColor = vec4(floor(v) / 255.0, fract(v), 0.0, 1.0);
+      }`
+  })
+};
+
+window.loadModel = () => new Promise((resolve, reject) => {
+  const draco = new THREE.DRACOLoader();
+  draco.setDecoderPath('/three/examples/js/libs/draco/');
+  const loader = new THREE.GLTFLoader();
+  loader.setDRACOLoader(draco);
+
+  loader.load('/model.glb', gltf => {
+    const model = gltf.scene;
+    model.rotation.x = -Math.PI / 2; // The CAD export is Z-up.
+    model.updateMatrixWorld(true);
+
+    const size = new THREE.Box3().setFromObject(model).getSize(new THREE.Vector3());
+    model.scale.setScalar(MODEL_SIZE / Math.max(size.x, size.y, size.z));
+    model.updateMatrixWorld(true);
+    model.position.sub(new THREE.Box3().setFromObject(model).getCenter(new THREE.Vector3()));
+
+    scene.add(model);
+    resolve();
+  }, undefined, reject);
+});
+
+// Returns a PNG data URL of one pass with the camera turned by `turn` (0 to 1).
+window.renderPass = (pass, turn, width, height) => {
+  const angle = Math.atan2(-4, 4.6) + turn * 2 * Math.PI;
+  const distance = Math.hypot(4, 4.6);
+  const camera = new THREE.PerspectiveCamera(43, width / height, 0.1, 100);
+  camera.position.set(distance * Math.sin(angle), 2.1, distance * Math.cos(angle));
+  camera.lookAt(0, 0, 0);
+
+  renderer.setSize(width, height);
+  scene.overrideMaterial = materials[pass];
+  renderer.render(scene, camera);
+  return renderer.domElement.toDataURL();
+};
+</script>
