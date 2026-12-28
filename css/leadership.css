@@ -1,0 +1,273 @@
+/* Leadership page. Shared tokens, portraits and buttons live in styles.css. */
+
+/* President: the portrait overlaps the bottom of the title. */
+.president {
+  padding-top: 1.625rem;
+  padding-bottom: 2.5rem;
+}
+
+.president .page-title {
+  font-size: calc(24 * var(--vw));
+}
+
+.president-photo {
+  position: relative;
+  display: block;
+  width: min(37vw, 33.75rem);
+  height: auto;
+  margin: calc(-5.2 * var(--vw)) auto 0;
+  box-shadow: 0 0 0 8px var(--gold);
+}
+
+/* Sits to the right of the portrait, level with its bottom edge. */
+.president-info {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: fit-content;
+  height: 12rem;
+  margin: -12rem 0 0 auto;
+  font-size: 1.3rem;
+}
+
+.president-name {
+  margin-bottom: 0.75rem;
+  font-size: clamp(4rem, 5.9vw, 5.75rem);
+}
+
+.leader-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.875rem;
+  font-size: 1.0625rem;
+  list-style: none;
+}
+
+.leader-links a {
+  display: block;
+  padding: 0.375rem 0;
+  text-underline-offset: 0.2em;
+}
+
+.leader-links a:hover {
+  text-decoration-thickness: 3px;
+}
+
+/* Subteams: an eight-column grid. A director takes two columns and a lead
+   takes one, so half-width blocks fit a director and two leads. */
+.subteams-border {
+  border-top: var(--rule);
+}
+
+.subteams {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 100rem;
+  margin: 0 auto;
+}
+
+.subteam {
+  display: grid;
+  align-content: start;
+  gap: 1.75rem;
+  padding: clamp(2rem, 3.4vw, 3.25rem) var(--gutter);
+  border-bottom: var(--rule);
+}
+
+.subteam-wide {
+  grid-column: 1 / -1;
+}
+
+/* Everything in the right-hand column. */
+@media (min-width: 1181px) {
+  .subteam:nth-child(2),
+  .subteam + .subteam-photo,
+  .subteam-photo + .subteam {
+    border-left: var(--rule);
+  }
+}
+
+.subteam-name {
+  font-size: calc(5.9 * var(--vw));
+  white-space: nowrap;
+}
+
+.subteam-wide .subteam-name {
+  font-size: clamp(4.5rem, 11vw, 10.5rem);
+}
+
+.subteam-people {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.375rem 0.875rem;
+}
+
+.subteam-wide .subteam-people {
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+}
+
+.leader-director {
+  grid-column: span 2;
+}
+
+.leader-director .leader-info {
+  font-size: 1.1875rem;
+}
+
+.subteam-photo {
+  position: relative;
+  min-height: 26rem;
+  border-bottom: var(--rule);
+}
+
+.subteam-photo img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 45% 45%;
+}
+
+/* Alumni */
+.alumni {
+  padding: var(--section) 0 2.5rem;
+}
+
+.alumni-title {
+  margin-bottom: 1rem;
+  font-size: clamp(5.5rem, 11vw, 10.5rem);
+}
+
+.alumni-list {
+  margin-top: 2rem;
+  columns: 2;
+  column-gap: 3rem;
+  list-style: none;
+}
+
+.alum {
+  display: flex;
+  gap: 1.25rem;
+  min-height: 9.25rem;
+  padding: 1.125rem 0;
+  border-top: 3px solid var(--gold);
+  break-inside: avoid;
+}
+
+.alum .leader-photo {
+  flex: none;
+  width: 92px;
+  height: 92px;
+}
+
+.leader-monogram {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  border: 3px solid var(--gold);
+  font-weight: 700;
+}
+
+.alum .leader-info {
+  font-size: 1.1875rem;
+  line-height: 1.3;
+}
+
+.alum-name {
+  margin-bottom: 0.45rem;
+  font-size: clamp(2.375rem, 3.1vw, 2.875rem);
+}
+
+.alum-years {
+  margin-left: 0.5rem;
+  white-space: nowrap;
+}
+
+/* Too narrow for the name to sit beside the portrait, or for two subteams
+   to share a row. */
+@media (max-width: 1180px) {
+  .president-photo {
+    width: 50vw;
+  }
+
+  .president-info {
+    height: auto;
+    margin-top: 1.5rem;
+  }
+
+  .subteams {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .subteam-name {
+    font-size: 4.75rem;
+  }
+
+  .alum-years {
+    display: block;
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .president .page-title {
+    font-size: 23.2vw;
+  }
+
+  .president-photo {
+    width: 100%;
+    margin-top: -2vw;
+    box-shadow: 0 0 0 5px var(--gold);
+  }
+
+  .president-info {
+    margin-left: 0;
+  }
+
+  .president-name {
+    font-size: 5.5rem;
+  }
+
+  .subteam-name,
+  .subteam-wide .subteam-name {
+    font-size: min(15.6vw, 4.5rem);
+  }
+
+  .subteam-name-long {
+    font-size: min(12.4vw, 4.5rem);
+  }
+
+  .subteam-people,
+  .subteam-wide .subteam-people {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .leader-director {
+    grid-column: auto;
+  }
+
+  .leader-director .leader-info {
+    font-size: 1.0625rem;
+  }
+
+  .subteam-photo {
+    height: 76vw;
+    min-height: 0;
+  }
+
+  .alumni-list {
+    columns: 1;
+  }
+
+  .alum .leader-photo {
+    width: 76px;
+    height: 76px;
+  }
+
+  .alum-name {
+    font-size: 2.25rem;
+  }
+}

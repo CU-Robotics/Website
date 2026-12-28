@@ -17,8 +17,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@900&family=Sofia+Sans:wght@400..700&display=swap" rel="stylesheet">
 
   <!-- Styles -->
-  <link rel="stylesheet" href="css/styles.css?v=20261228-1">
-  <link rel="stylesheet" href="css/timeline.css?v=20261228-1">
+  <link rel="stylesheet" href="css/styles.css?v=20261228-3">
+  <link rel="stylesheet" href="css/timeline.css?v=20261228-3">
 </head>
 <body class="subpage achievements-page" data-page="achievements">
   <div id="site-header">
@@ -76,89 +76,140 @@
   </div>
 
   <main id="main-content">
-  <header class="timeline-intro container">
-    <h1>Timeline</h1>
-    <p class="timeline-lede">How we've placed each season since the team was founded in 2020.</p>
+  <!-- Best result each season, drawn as steps. For a new season, add a step
+       here and a section below. --height is the step's height in pixels at
+       full size, and --size is the size of its label. -->
+  <header class="timeline-intro">
+    <div class="container">
+      <h1 class="page-title">Timeline</h1>
+      <ol class="steps" aria-label="Best result each season">
+      <li style="--height: 118; --size: 40">
+        <a href="#season-2020">
+          <span class="step-result">Founded</span>
+          <span class="step-year">2020<span>–21</span></span>
+        </a>
+      </li>
+      <li style="--height: 150; --size: 40">
+        <a href="#season-2021">
+          <span class="step-result">First competition</span>
+          <span class="step-year">2021<span>–22</span></span>
+        </a>
+      </li>
+      <li style="--height: 240; --size: 84">
+        <a href="#season-2022">
+          <span class="step-result">Top 8</span>
+          <span class="step-event">RoboMaster 3v3</span>
+          <span class="step-year">2022<span>–23</span></span>
+        </a>
+      </li>
+      <li style="--height: 390; --size: 130">
+        <a href="#season-2023">
+          <span class="step-result">2nd</span>
+          <span class="step-event">RoboMaster 1v1</span>
+          <span class="step-year">2023<span>–24</span></span>
+        </a>
+      </li>
+      <li style="--height: 480; --size: 170">
+        <a href="#season-2024">
+          <span class="step-result">1st</span>
+          <span class="step-event">RoboMaster 1v1</span>
+          <span class="step-year">2024<span>–25</span></span>
+        </a>
+      </li>
+      <li style="--height: 310; --size: 108">
+        <a href="#season-2025">
+          <span class="step-result">4th</span>
+          <span class="step-event">ARC 3v3</span>
+          <span class="step-year">2025<span>–26</span></span>
+        </a>
+      </li>
+      </ol>
+      <p class="steps-note">Best result each season</p>
+    </div>
   </header>
 
-  <section class="section achievements-section">
-    <div class="container">
-      <div class="season-history">
-        <article class="season-entry" id="season-2025" aria-labelledby="year-2025">
-          <h2 class="season-year" id="year-2025"><span>2025</span><span class="season-year-end">— 2026</span></h2>
-          <div class="season-media">
-            <img src="images/team-arc-2026.webp" width="1280" height="960" alt="CU Robotics team at ARC Robotics 2026" loading="lazy">
-          </div>
-          <div class="season-caption">
-            <div class="award">
-              <h3 class="award-place">4th Place</h3>
-              <p class="award-event">ARC 3v3</p>
-            </div>
-          </div>
-        </article>
-        <article class="season-entry" id="season-2024" aria-labelledby="year-2024">
-          <h2 class="season-year" id="year-2024"><span>2024</span><span class="season-year-end">— 2025</span></h2>
-          <div class="season-media">
-            <img src="images/team-rmna-2025.webp" width="1280" height="960" alt="CU Robotics team at RoboMaster North America 2025" loading="lazy">
-          </div>
-          <div class="season-caption">
-            <div class="award award-first">
-              <h3 class="award-place">1st Place</h3>
-              <p class="award-event">RoboMaster 1v1</p>
-            </div>
-            <div class="award">
-              <h3 class="award-place">2nd Place</h3>
-              <p class="award-event">RoboMaster 3v3</p>
-            </div>
-          </div>
-        </article>
-        <article class="season-entry" id="season-2023" aria-labelledby="year-2023">
-          <h2 class="season-year" id="year-2023"><span>2023</span><span class="season-year-end">— 2024</span></h2>
-          <div class="season-media">
-            <img src="images/team-photo-2024.webp" width="1280" height="932" alt="CU Robotics 2024 team photo" loading="lazy">
-          </div>
-          <div class="season-caption">
-            <div class="award">
-              <h3 class="award-place">2nd Place</h3>
-              <p class="award-event">RoboMaster 1v1</p>
-            </div>
-          </div>
-        </article>
-        <article class="season-entry" id="season-2022" aria-labelledby="year-2022">
-          <h2 class="season-year" id="year-2022"><span>2022</span><span class="season-year-end">— 2023</span></h2>
-          <div class="season-media season-media-split">
-            <img src="images/rmna-2023.webp" width="1280" height="720" alt="CU Robotics team working on robots at RoboMaster North America 2023" loading="lazy">
-            <img src="images/fleet-2023.webp" width="1280" height="720" alt="CU Robotics 2023 robot fleet" loading="lazy">
-          </div>
-          <div class="season-caption">
-            <div class="award">
-              <h3 class="award-place">Top 8</h3>
-              <p class="award-event">RoboMaster 3v3</p>
-            </div>
-          </div>
-        </article>
-        <article class="season-entry season-card-text" id="season-2021" aria-labelledby="year-2021">
-          <h2 class="season-year" id="year-2021"><span>2021</span><span class="season-year-end">— 2022</span></h2>
-          <div class="season-caption">
-            <div class="award">
-              <h3 class="award-place">First Competition</h3>
-              <p class="award-event">RoboMaster 3v3</p>
-            </div>
-          </div>
-        </article>
-        <article class="season-entry season-card-text" id="season-2020" aria-labelledby="year-2020">
-          <h2 class="season-year" id="year-2020"><span>2020</span><span class="season-year-end">— 2021</span></h2>
-          <div class="season-caption">
-            <div class="award">
-              <h3 class="award-place">Team Founded</h3>
-              <p class="award-event">Started building for RoboMaster</p>
-            </div>
-          </div>
-        </article>
+  <!-- Seasons, newest first. season-flip puts the photo on the right. -->
+  <section class="season" id="season-2025" aria-labelledby="year-2025">
+    <div class="container season-layout">
+      <div class="season-main">
+        <h2 class="season-year" id="year-2025">2025–26</h2>
+        <img src="images/team-arc-2026.webp" alt="CU Robotics team at ARC Robotics 2026" width="1280" height="960" loading="lazy">
+      </div>
+      <div class="season-results">
+        <div class="award">
+          <h3 class="award-place">4th place</h3>
+          <p class="award-event">ARC 3v3</p>
+        </div>
       </div>
     </div>
   </section>
 
+  <section class="season season-flip band" id="season-2024" aria-labelledby="year-2024">
+    <div class="container season-layout">
+      <div class="season-main">
+        <h2 class="season-year" id="year-2024">2024–25</h2>
+        <img src="images/team-rmna-2025.webp" alt="CU Robotics team at RoboMaster North America 2025" width="1280" height="960" loading="lazy">
+      </div>
+      <div class="season-results">
+        <div class="award award-first">
+          <h3 class="award-place">1st place</h3>
+          <p class="award-event">RoboMaster 1v1</p>
+        </div>
+        <div class="award">
+          <h3 class="award-place">2nd place</h3>
+          <p class="award-event">RoboMaster 3v3</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="season" id="season-2023" aria-labelledby="year-2023">
+    <div class="container season-layout">
+      <div class="season-main">
+        <h2 class="season-year" id="year-2023">2023–24</h2>
+        <img src="images/team-photo-2024.webp" alt="CU Robotics 2024 team photo at Farrand Field" width="1280" height="932" loading="lazy">
+      </div>
+      <div class="season-results">
+        <div class="award">
+          <h3 class="award-place">2nd place</h3>
+          <p class="award-event">RoboMaster 1v1</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="season season-flip" id="season-2022" aria-labelledby="year-2022">
+    <div class="container season-layout">
+      <div class="season-main">
+        <h2 class="season-year" id="year-2022">2022–23</h2>
+        <img src="images/rmna-2023.webp" alt="CU Robotics team working on robots at RoboMaster North America 2023" width="1280" height="720" loading="lazy">
+      </div>
+      <div class="season-results">
+        <img src="images/fleet-2023.webp" alt="CU Robotics 2023 robot fleet" width="1280" height="720" loading="lazy">
+        <div class="award">
+          <h3 class="award-place">Top 8</h3>
+          <p class="award-event">RoboMaster 3v3</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="seasons-early">
+      <section class="season-early" id="season-2021" aria-labelledby="year-2021">
+        <h2 class="season-year" id="year-2021">2021–22</h2>
+        <div class="award">
+          <h3 class="award-place">First competition</h3>
+          <p class="award-event">RoboMaster 3v3</p>
+        </div>
+      </section>
+      <section class="season-early" id="season-2020" aria-labelledby="year-2020">
+        <h2 class="season-year" id="year-2020">2020–21</h2>
+        <div class="award">
+          <h3 class="award-place">Team founded</h3>
+          <p class="award-event">Started building for RoboMaster</p>
+        </div>
+      </section>
+  </div>
   </main>
 
   <div id="site-footer">
