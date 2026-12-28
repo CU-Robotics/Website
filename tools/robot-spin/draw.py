@@ -13,9 +13,10 @@ from scipy.ndimage import binary_dilation, label, uniform_filter
 
 HERE = Path(__file__).parent
 FRAMES = HERE / "frames"
-SPIN_WIDTHS = (720, 480)
+LAYERS = ("chassis", "gimbal")
+WIDTHS = (720, 480)
 STILL_WIDTH = 900
-FRAME_MS = 100
+FRAME_MS = 50
 
 INK, SHADE, GOLD, CLEAR = range(4)
 # GOLD matches --gold in css/styles.css.
@@ -36,8 +37,13 @@ def change(a):
 def draw(normal_path):
     """Returns one full-size frame as an array of palette indexes."""
     normal = np.asarray(Image.open(normal_path)).astype(np.int32)
-    depth_path = normal_path.with_name(normal_path.name.replace("normal", "depth"))
-    depth = np.asarray(Image.open(depth_path)).astype(np.int32)
+
+    def other_pass(name):
+        path = normal_path.with_name(normal_path.name.replace("normal", name))
+        return np.asarray(Image.open(path)).astype(np.int32)
+
+    depth = other_pass("depth")
+    black = other_pass("black")[..., 0] > 127
     solid = normal[..., 3] > 127
     distance = (depth[..., 0] * 256 + depth[..., 1]) * solid
 
@@ -59,7 +65,7 @@ def draw(normal_path):
     frame = np.full(solid.shape, CLEAR, np.uint8)
     frame[solid] = GOLD
     frame[solid & shade] = SHADE
-    frame[ink] = INK
+    frame[ink | black] = INK
     return frame
 
 
@@ -80,34 +86,36 @@ def shrink(frame, width):
 
 def main():
     output = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / "../../images"
-    paths = sorted(FRAMES.glob("*-normal.png"))
-    if not paths:
+    paths = {layer: sorted(FRAMES.glob(f"{layer}-*-normal.png")) for layer in LAYERS}
+    if not all(paths.values()):
         sys.exit("No frames found. Run `npm run render` first.")
 
     with Pool() as pool:
-        frames = pool.map(draw, paths, chunksize=1)
+        frames = {layer: pool.map(draw, paths[layer], chunksize=1) for layer in LAYERS}
 
-    # Crop every frame to the same box so the robot doesn't jump around.
-    drawn = np.any([frame != CLEAR for frame in frames], axis=0)
+    # Crop every frame to the same box so the layers line up and don't jump around.
+    drawn = np.any([frame != CLEAR for layer in LAYERS for frame in frames[layer]], axis=0)
     rows, columns = np.flatnonzero(drawn.any(1)), np.flatnonzero(drawn.any(0))
     crop = np.s_[rows[0] : rows[-1] + 1, columns[0] : columns[-1] + 1]
-    frames = [frame[crop] for frame in frames]
 
-    for width in SPIN_WIDTHS:
-        images = [shrink(frame, width) for frame in frames]
-        images[0].save(
-            output / f"robot-spin-{width}.webp",
-            save_all=True,
-            append_images=images[1:],
-            duration=FRAME_MS,
-            loop=0,
-            lossless=True,
-            quality=90,
-            method=5,
-        )
-    shrink(frames[0], STILL_WIDTH).save(
-        output / "robot-still.webp", lossless=True, quality=100, method=6
-    )
+    for layer in LAYERS:
+        for width in WIDTHS:
+            images = [shrink(frame[crop], width) for frame in frames[layer]]
+            images[0].save(
+                output / f"robot-{layer}-{width}.webp",
+                save_all=True,
+                append_images=images[1:],
+                duration=FRAME_MS,
+                loop=0,
+                lossless=True,
+                quality=90,
+                method=5,
+            )
+
+    still = shrink(frames["chassis"][0][crop], STILL_WIDTH)
+    still.alpha_composite(shrink(frames["gimbal"][0][crop], STILL_WIDTH))
+    still.save(output / "robot-still.webp", lossless=True, quality=100, method=6)
+    print(f"width=\"{still.width}\" height=\"{still.height}\"")
 
 
 if __name__ == "__main__":

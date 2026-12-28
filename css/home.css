@@ -1,6 +1,6 @@
 /* Homepage. Shared tokens, navigation, buttons and footer live in styles.css. */
 
-/* Hero: the name across the top, the robot turning in front of it. */
+/* Hero: the name across the top, the robot moving in front of it. */
 .hero {
   padding-top: 1.625rem;
   padding-bottom: 2.5rem;
@@ -15,10 +15,24 @@
 
 .hero-robot {
   position: relative;
-  display: block;
   width: min(39vw, 45rem);
-  height: auto;
   margin: max(-5.4vw, -5.4rem) auto 0;
+}
+
+.hero-robot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Drawn over the chassis. Both images have the same framing. */
+.hero-robot .robot-gimbal {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-robot .robot-gimbal[hidden] {
+  display: none;
 }
 
 .hero-foot {

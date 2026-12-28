@@ -1,5 +1,5 @@
 /**
- * Renders the robot model from every angle into frames/, ready for draw.py.
+ * Renders every frame of the robot's motion into frames/, ready for draw.py.
  * Usage: node render.js [path/to/model.glb]
  */
 
@@ -8,7 +8,8 @@ const http = require('http');
 const path = require('path');
 const { chromium } = require('playwright');
 
-const FRAMES = 72;
+// Frames in each layer's loop. draw.py plays them at 20 per second.
+const FRAMES = { chassis: 72, gimbal: 144 };
 const WIDTH = 2000;
 const HEIGHT = 1900;
 
@@ -38,16 +39,19 @@ async function main() {
   const browser = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] });
   try {
     const page = await browser.newPage();
+    page.on('pageerror', error => console.error(error));
     await page.goto(`http://127.0.0.1:${server.address().port}/`);
     await page.evaluate(() => loadModel());
 
-    for (let i = 0; i < FRAMES; i++) {
-      for (const pass of ['normal', 'depth']) {
-        const url = await page.evaluate(args => renderPass(...args), [pass, i / FRAMES, WIDTH, HEIGHT]);
-        const name = `${String(i).padStart(2, '0')}-${pass}.png`;
-        fs.writeFileSync(path.join(output, name), Buffer.from(url.split(',')[1], 'base64'));
+    for (const [layer, count] of Object.entries(FRAMES)) {
+      for (let i = 0; i < count; i++) {
+        for (const pass of ['normal', 'depth', 'black']) {
+          const url = await page.evaluate(args => renderPass(...args), [layer, pass, i / count, WIDTH, HEIGHT]);
+          const name = `${layer}-${String(i).padStart(3, '0')}-${pass}.png`;
+          fs.writeFileSync(path.join(output, name), Buffer.from(url.split(',')[1], 'base64'));
+        }
+        console.log(`Rendered ${layer} ${i + 1}/${count}`);
       }
-      console.log(`Rendered ${i + 1}/${FRAMES}`);
     }
   } finally {
     await browser.close();

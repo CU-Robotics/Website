@@ -20,7 +20,7 @@
 
   <!-- Styles -->
   <link rel="stylesheet" href="css/styles.css?v=20261228-3">
-  <link rel="stylesheet" href="css/home.css?v=20261228-3">
+  <link rel="stylesheet" href="css/home.css?v=20261228-4">
 </head>
 <body class="home-page" data-page="home">
   <div id="site-header">
@@ -78,11 +78,14 @@
   </div>
 
   <main id="main-content">
-  <!-- Hero: the name across the top, the robot turning in front of it.
+  <!-- Hero: the name across the top, the robot moving in front of it.
        To change the robot, see tools/robot-spin/README.md. -->
   <section class="hero container" aria-labelledby="hero-title">
     <h1 id="hero-title">CU Robotics</h1>
-    <img class="hero-robot" src="images/robot-still.webp" data-spin="images/robot-spin-720.webp" data-spin-small="images/robot-spin-480.webp" alt="Illustration of a CU Robotics robot" width="900" height="997" fetchpriority="high">
+    <div class="hero-robot">
+      <img class="robot-chassis" src="images/robot-still.webp?v=20261228-4" data-motion="images/robot-chassis-720.webp" data-motion-small="images/robot-chassis-480.webp" alt="Illustration of a CU Robotics robot" width="900" height="1015" fetchpriority="high">
+      <img class="robot-gimbal" data-motion="images/robot-gimbal-720.webp" data-motion-small="images/robot-gimbal-480.webp" alt="" width="900" height="1015" hidden>
+    </div>
     <div class="hero-foot">
       <p class="hero-bio">CU Boulder's student-led robotics team. Since 2020, we've built robots that battle each other in RoboMaster and ARC Robotics.</p>
       <div class="actions">
@@ -362,6 +365,6 @@
 
   <!-- Scripts -->
   <script src="js/main.js?v=20261228-1"></script>
-  <script src="js/home.js?v=20261228-1"></script>
+  <script src="js/home.js?v=20261228-4"></script>
 </body>
 </html>
