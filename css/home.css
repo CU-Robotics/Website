@@ -100,6 +100,7 @@
 /* Results: the better the placing, the bigger the type. */
 .results {
   list-style: none;
+  margin-bottom: 1.25rem;
 }
 
 .results li {
@@ -146,60 +147,9 @@
 
 .home-leaders {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 1.5rem 0.9rem;
-}
-
-.leader-card {
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-  min-width: 0;
-}
-
-.leader-photo {
-  aspect-ratio: 1;
-  overflow: hidden;
-  background: var(--ink);
-  color: var(--gold);
-}
-
-.leader-photo img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.leader-info {
-  min-width: 0;
-  font-size: 1.0625rem;
-  line-height: 1.25;
-}
-
-.leader-name {
-  font-family: var(--font-body);
-  font-weight: 700;
-  line-height: inherit;
-  letter-spacing: normal;
-  text-transform: none;
-}
-
-.leader-socials {
-  display: flex;
-  margin: 0.15rem 0 0 -0.6rem;
-}
-
-.leader-socials a {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-}
-
-.leader-socials a:hover {
-  background: var(--ink);
-  color: var(--gold);
+  margin-bottom: 1.25rem;
 }
 
 .join {
@@ -295,6 +245,6 @@
   }
 
   .home-leaders {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }

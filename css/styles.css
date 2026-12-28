@@ -1,5 +1,6 @@
 /* CU Robotics — shared theme: black ink on CU gold. Tokens, type, navigation,
-   buttons and footer. Page-specific layouts live in home.css and sponsors.css. */
+   buttons, footer, and the leadership page. Page-specific layouts live in
+   home.css, timeline.css and sponsors.css. */
 :root {
   /* CU Boulder brand */
   --gold: #CFB87C;
@@ -291,6 +292,210 @@ button:focus-visible {
   color: var(--gold);
 }
 
+/* Leadership cover: title and president on the left, photo on the right. */
+.page-cover {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 38vw);
+  border-bottom: var(--rule);
+}
+
+.page-cover-bg {
+  grid-column: 2;
+  grid-row: 1;
+  position: relative;
+  border-left: var(--rule);
+}
+
+.page-cover-bg img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 40%;
+}
+
+.page-cover-content {
+  grid-column: 1;
+  grid-row: 1;
+  padding-top: clamp(2rem, 4vw, 3.5rem);
+  padding-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+
+.page-cover-content h1 {
+  font-size: clamp(4.5rem, 13.4vw, 15rem);
+}
+
+.page-cover-lede {
+  max-width: 38rem;
+  margin-top: 1.75rem;
+}
+
+.cover-divider {
+  display: none;
+}
+
+.page-cover .year-header {
+  margin: clamp(2rem, 4vw, 3.5rem) 0 1rem;
+}
+
+.leadership-section {
+  padding-bottom: var(--section);
+}
+
+.year-label {
+  font-size: clamp(2.5rem, 4vw, 4rem);
+}
+
+/* Each subteam is a row: its name holds the left column, portraits fill
+   the right. */
+.subteam {
+  display: grid;
+  grid-template-columns: minmax(17rem, 0.36fr) minmax(0, 1fr);
+  gap: 2rem;
+  padding: 2.25rem 0 3rem;
+  border-bottom: var(--rule);
+}
+
+.subteam-name {
+  position: sticky;
+  top: calc(var(--nav-height) + 2rem);
+  font-size: clamp(3rem, 4vw, 4rem);
+}
+
+.leader-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr));
+  gap: 1.75rem 0.9rem;
+}
+
+.leader-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.leader-photo {
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--gold);
+}
+
+.leader-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.leader-monogram {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  font-weight: 700;
+}
+
+.leader-info {
+  min-width: 0;
+  font-size: 1.0625rem;
+  line-height: 1.25;
+}
+
+.leader-name {
+  font-weight: 700;
+}
+
+.leader-socials {
+  display: flex;
+  margin: 0.15rem 0 0 -0.6rem;
+}
+
+.leader-socials a {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+}
+
+.leader-socials a:hover {
+  background: var(--ink);
+  color: var(--gold);
+}
+
+/* The president: the largest portrait on the page, in the cover. */
+.leader-grid-featured {
+  display: block;
+}
+
+.leader-card-featured {
+  flex-direction: row;
+  align-items: flex-end;
+  gap: 1.5rem;
+}
+
+.leader-card-featured .leader-photo {
+  flex: 0 0 auto;
+  width: clamp(11rem, 20vw, 19rem);
+}
+
+.leader-card-featured .leader-info {
+  font-size: 1.3rem;
+}
+
+.leader-card-featured .leader-name {
+  margin-bottom: 0.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 5vw, 5rem);
+  font-weight: 900;
+  line-height: 0.84;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+}
+
+/* Alumni: compact rows, so the current roster stays the focus. */
+.alumni {
+  padding-top: var(--section);
+}
+
+.alumni .year-label {
+  font-size: clamp(4.5rem, 8vw, 8rem);
+}
+
+.alumni .season-label {
+  display: none;
+}
+
+.alumni-note {
+  margin: 1rem 0 2rem;
+}
+
+.alumni .leader-grid {
+  grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+  gap: 1.75rem 1.5rem;
+}
+
+.leader-card-alum {
+  flex-direction: row;
+  gap: 1rem;
+}
+
+.leader-card-alum .leader-photo {
+  flex: 0 0 auto;
+  align-self: flex-start;
+  width: 84px;
+}
+
+.leader-distinction {
+  font-weight: 700;
+}
+
+.leader-years {
+  color: var(--ink-soft);
+}
+
 /* Footer: always on black. */
 .footer {
   padding: var(--section) 0 1.75rem;
@@ -395,6 +600,33 @@ button:focus-visible {
 }
 
 @media (max-width: 860px) {
+  .page-cover {
+    display: block;
+  }
+
+  .page-cover-content h1 {
+    font-size: 21vw;
+  }
+
+  .page-cover-bg {
+    height: 70vw;
+    border-left: 0;
+    border-bottom: var(--rule);
+  }
+
+  .subteam {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .subteam-name {
+    position: static;
+  }
+
+  .leader-grid {
+    grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  }
+
   .footer-grid {
     grid-template-columns: 1fr;
   }

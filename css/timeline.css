@@ -1,0 +1,92 @@
+/* Timeline page: one ruled row per season. The year and placing lead; the
+   photo supports them. */
+.timeline-intro {
+  padding-top: clamp(2rem, 4vw, 3.5rem);
+  padding-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+
+.timeline-lede {
+  margin-top: 1.5rem;
+}
+
+.season-history {
+  padding-bottom: var(--section);
+}
+
+.season-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 1.5rem 2rem;
+  align-items: start;
+  padding: 2rem 0 2.5rem;
+  border-top: var(--rule);
+}
+
+.season-year {
+  font-size: clamp(4rem, 7vw, 7rem);
+}
+
+.season-year-end {
+  display: block;
+  margin-top: 0.5rem;
+  font-family: var(--font-body);
+  font-size: 1.1875rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.45;
+}
+
+.season-caption {
+  grid-column: 2;
+  grid-row: 1;
+  display: grid;
+  gap: 2rem;
+}
+
+.award-place {
+  font-size: clamp(3.5rem, 5vw, 5rem);
+}
+
+.award-first .award-place {
+  font-size: clamp(4.5rem, 8vw, 8rem);
+}
+
+.award-event {
+  margin-top: 0.75rem;
+  font-size: 1.375rem;
+  font-weight: 600;
+}
+
+.season-media {
+  grid-column: 3;
+  grid-row: 1;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.season-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.season-card-text .season-caption {
+  grid-column: 2 / -1;
+}
+
+@media (max-width: 860px) {
+  .season-entry {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .season-caption,
+  .season-card-text .season-caption,
+  .season-media {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .season-media {
+    order: 1;
+  }
+}
