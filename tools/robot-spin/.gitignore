@@ -1,0 +1,5 @@
+node_modules/
+frames/
+__pycache__/
+# The root .gitignore skips this one, but the script needs it.
+!package.json

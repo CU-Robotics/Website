@@ -13,23 +13,10 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // ============================================
-// NAVBAR - Scroll state and active link
+// NAVBAR - Active link
 // ============================================
 
 function initNavbar() {
-  const navbar = document.querySelector('.navbar');
-  if (!navbar) return;
-
-  const scrollThreshold = 24;
-
-  // The bar is transparent over the hero and turns solid once the page moves.
-  function updateNavbar() {
-    navbar.classList.toggle('scrolled', window.scrollY > scrollThreshold);
-  }
-
-  window.addEventListener('scroll', updateNavbar, { passive: true });
-  updateNavbar();
-
   // Active link highlighting
   const navLinks = document.querySelectorAll('.nav-links a');
   const currentPage = window.location.pathname.split('/').pop() || 'index.html';
