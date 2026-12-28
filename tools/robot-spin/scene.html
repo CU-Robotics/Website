@@ -5,8 +5,8 @@
 <script src="/three/examples/js/loaders/GLTFLoader.js"></script>
 <script src="/three/examples/js/loaders/DRACOLoader.js"></script>
 <script>
-// Used by render.js. Renders the model's surface normals and depth, which
-// draw.py turns into line art.
+// Used by render.js. Renders the model's surface normals, its depth, and which
+// parts are solid black. draw.py turns these passes into line art.
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
 const scene = new THREE.Scene();
 const MODEL_SIZE = 4.6;
@@ -32,37 +32,139 @@ const materials = {
   })
 };
 
-window.loadModel = () => new Promise((resolve, reject) => {
+// The third pass uses these on the parts themselves: white is drawn solid black.
+const solidBlack = new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide });
+const lineArt = new THREE.MeshBasicMaterial({ color: 0x000000, side: THREE.DoubleSide });
+
+// The parts that move, by their names in the CAD file. GLTFLoader swaps spaces
+// for underscores and numbers repeated names.
+const PARTS = {
+  gimbal: /^Infantry_Gimbal_/,
+  pitch: /^Pitch_<1>/,
+  pitchAxis: /^Pitch_center_spacer/,
+  wheel: /^V2_Omni_Wheel_/,
+  roller: /^occurrence_of_RollerTire/
+};
+
+// The chassis and gimbal are drawn as separate layers with their own loops. The
+// chassis loop is one turn. The wheels roll without slipping, which takes three.
+const WHEEL_TURNS = 3;
+
+// Where the gimbal aims, in degrees. Yaw 0 faces the camera and positive is to
+// the right; positive pitch is up. It holds each target from `from` to `to`
+// (fractions of the gimbal's loop), then swings to the next one.
+const TARGETS = [
+  { from: 0.00, to: 0.17, yaw: -49, pitch: 0 },
+  { from: 0.24, to: 0.42, yaw: 24, pitch: 9 },
+  { from: 0.48, to: 0.64, yaw: -18, pitch: -6 },
+  { from: 0.72, to: 0.91, yaw: 56, pitch: 4 }
+];
+
+const radians = THREE.MathUtils.degToRad;
+let chassis, gimbal, pitch, wheels;
+
+function aim(time) {
+  const i = TARGETS.findLastIndex(target => target.from <= time);
+  const target = TARGETS[i];
+  const next = TARGETS[(i + 1) % TARGETS.length];
+  const swing = THREE.MathUtils.smootherstep(time, target.to, next.from || 1);
+  return {
+    yaw: THREE.MathUtils.lerp(target.yaw, next.yaw, swing),
+    pitch: THREE.MathUtils.lerp(target.pitch, next.pitch, swing)
+  };
+}
+
+// Puts `part` inside a new group whose origin is at `point`, so that turning
+// the group turns the part around that point.
+function pivot(part, point) {
+  const group = new THREE.Group();
+  group.position.copy(part.parent.worldToLocal(point.clone()));
+  part.parent.add(group);
+  group.updateMatrixWorld(true);
+  group.attach(part);
+  return group;
+}
+
+// Backs the cutouts in a wheel with a black disc. Without it, everything behind
+// the wheel shows through and hides the spin.
+function addBacking(wheel, axle) {
+  const box = new THREE.Box3().setFromObject(wheel);
+  const radius = (box.max.y - box.min.y) / 2;
+  const disc = new THREE.Mesh(new THREE.CircleGeometry(radius * 0.78, 64), solidBlack);
+  disc.position.copy(centerOf(wheel)).addScaledVector(axle, radius * 0.05);
+  disc.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), axle);
+  scene.add(disc);
+  disc.updateMatrixWorld(true);
+  wheel.parent.attach(disc);
+}
+
+const centerOf = part => new THREE.Box3().setFromObject(part).getCenter(new THREE.Vector3());
+
+window.loadModel = async () => {
   const draco = new THREE.DRACOLoader();
   draco.setDecoderPath('/three/examples/js/libs/draco/');
   const loader = new THREE.GLTFLoader();
   loader.setDRACOLoader(draco);
 
-  loader.load('/model.glb', gltf => {
-    const model = gltf.scene;
-    model.rotation.x = -Math.PI / 2; // The CAD export is Z-up.
-    model.updateMatrixWorld(true);
+  const model = (await loader.loadAsync('/model.glb')).scene;
 
-    const size = new THREE.Box3().setFromObject(model).getSize(new THREE.Vector3());
-    model.scale.setScalar(MODEL_SIZE / Math.max(size.x, size.y, size.z));
-    model.updateMatrixWorld(true);
-    model.position.sub(new THREE.Box3().setFromObject(model).getCenter(new THREE.Vector3()));
+  const parts = {};
+  for (const [part, name] of Object.entries(PARTS)) {
+    parts[part] = [];
+    model.traverse(node => { if (name.test(node.name)) parts[part].push(node); });
+    if (!parts[part].length) throw new Error(`No part of the model is named like ${name}`);
+  }
 
-    scene.add(model);
-    resolve();
-  }, undefined, reject);
-});
+  model.traverse(node => { if (node.isMesh) node.material = lineArt; });
+  for (const roller of parts.roller) {
+    roller.traverse(node => { if (node.isMesh) node.material = solidBlack; });
+  }
 
-// Returns a PNG data URL of one pass with the camera turned by `turn` (0 to 1).
-window.renderPass = (pass, turn, width, height) => {
-  const angle = Math.atan2(-4, 4.6) + turn * 2 * Math.PI;
-  const distance = Math.hypot(4, 4.6);
+  model.rotation.x = -Math.PI / 2; // The CAD export is Z-up.
+  model.updateMatrixWorld(true);
+  const box = new THREE.Box3().setFromObject(model);
+  const size = box.getSize(new THREE.Vector3());
+  const scale = MODEL_SIZE / Math.max(size.x, size.y, size.z);
+  model.scale.setScalar(scale);
+  // The chassis and gimbal turn around the CAD origin.
+  model.position.y = -box.getCenter(new THREE.Vector3()).y * scale;
+  model.updateMatrixWorld(true);
+
+  chassis = new THREE.Group();
+  gimbal = new THREE.Group();
+  scene.add(chassis, gimbal);
+  chassis.attach(model);
+  gimbal.attach(parts.gimbal[0]);
+  pitch = pivot(parts.pitch[0], centerOf(parts.pitchAxis[0]));
+  wheels = parts.wheel.map(wheel => {
+    const center = centerOf(wheel);
+    const axle = new THREE.Vector3(center.x, 0, center.z).normalize();
+    const group = pivot(wheel, center);
+    addBacking(wheel, axle);
+    const toGroup = group.getWorldQuaternion(new THREE.Quaternion()).invert();
+    return { group, axle: axle.applyQuaternion(toGroup) };
+  });
+};
+
+// Returns a PNG data URL of one pass of a layer at `time` (0 to 1) in its loop.
+window.renderPass = (layer, pass, time, width, height) => {
+  chassis.visible = layer === 'chassis';
+  gimbal.visible = layer === 'gimbal';
+
+  const { yaw, pitch: tilt } = aim(time);
+  gimbal.rotation.y = radians(90 + yaw); // The model faces -X.
+  pitch.rotation.y = radians(tilt);
+  chassis.rotation.y = time * 2 * Math.PI;
+  for (const { group, axle } of wheels) {
+    group.quaternion.setFromAxisAngle(axle, -time * WHEEL_TURNS * 2 * Math.PI);
+  }
+
   const camera = new THREE.PerspectiveCamera(43, width / height, 0.1, 100);
-  camera.position.set(distance * Math.sin(angle), 2.1, distance * Math.cos(angle));
+  camera.position.set(0, 2.1, Math.hypot(4, 4.6));
   camera.lookAt(0, 0, 0);
 
   renderer.setSize(width, height);
-  scene.overrideMaterial = materials[pass];
+  scene.overrideMaterial = materials[pass] || null; // The black pass has none.
   renderer.render(scene, camera);
   return renderer.domElement.toDataURL();
 };
