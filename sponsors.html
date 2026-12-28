@@ -17,8 +17,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@900&family=Sofia+Sans:wght@400..700&display=swap" rel="stylesheet">
 
   <!-- Styles -->
-  <link rel="stylesheet" href="css/styles.css?v=20261228-1">
-  <link rel="stylesheet" href="css/sponsors.css?v=20261228-2">
+  <link rel="stylesheet" href="css/styles.css?v=20261228-3">
+  <link rel="stylesheet" href="css/sponsors.css?v=20261228-3">
 </head>
 <body class="subpage sponsors-page" data-page="sponsors">
   <div id="site-header">
@@ -76,86 +76,105 @@
   </div>
 
   <main id="main-content">
+  <!-- Current sponsors. Logos are white, on black. To add one, add an <li> to
+       its group; the logos share the row evenly. -->
   <header class="sponsors-intro container">
-    <h1>Sponsors</h1>
-    <!-- Two equal-height cards: the packet, and the PayPal QR code. On
-         phones the QR card becomes a plain gold button. -->
-    <div class="sponsors-intro-actions">
-      <a class="intro-card intro-card-packet" href="docs/sponsorship-packet-2026-27.pdf" target="_blank" rel="noopener">
-        <span class="intro-card-eyebrow">2026–27 · PDF</span>
-        <span class="intro-card-title">Sponsorship packet</span>
-        <span class="intro-card-meta">Tiers, perks, and how to donate</span>
-      </a>
-      <a class="intro-card intro-card-donate" href="https://paypal.me/curoboticsteam" target="_blank" rel="noopener">
-        <img src="images/paypal-qr.svg" alt="" width="29" height="29">
-        <span class="intro-card-text">
-          <span class="intro-card-title">Donate with PayPal</span>
-          <span class="intro-card-meta">Scan with your phone, or click</span>
-        </span>
-      </a>
+    <h1 class="page-title">Sponsors</h1>
+    <div class="sponsor-wall band">
+      <section class="wall-main" aria-labelledby="wall-supporter">
+        <h2 class="wall-label" id="wall-supporter">Supporter</h2>
+        <ul class="wall-logos">
+          <li><a href="https://www.patternlabs.ai" target="_blank" rel="noopener"><img src="images/pattern-labs-logo-white.png" alt="Pattern Labs" width="1189" height="282"></a></li>
+        </ul>
+      </section>
+      <!-- Companies that helped with discounts or services rather than donations. -->
+      <section class="wall-thanks" aria-labelledby="wall-thanks">
+        <h2 class="wall-label" id="wall-thanks">Special thanks</h2>
+        <ul class="wall-logos">
+          <li><a href="https://www.stickermule.com" target="_blank" rel="noopener"><img src="images/stickermule-logo-white.svg" alt="Sticker Mule" width="1044" height="222" style="--logo-height: 2.75rem"></a></li>
+          <li><a href="https://sendcutsend.com" target="_blank" rel="noopener"><img src="images/sendcutsend-logo-white.svg" alt="SendCutSend" width="268" height="48" style="--logo-height: 2.875rem"></a></li>
+          <li><a href="https://www.gobilda.com" target="_blank" rel="noopener"><img src="images/gobilda-logo-white.svg" alt="goBILDA" width="374" height="160" style="--logo-height: 4.75rem"></a></li>
+        </ul>
+      </section>
     </div>
-
-    <!-- Facts from the 2026-27 sponsorship packet. -->
-    <dl class="sponsor-facts">
-      <div class="sponsor-fact">
-        <dt>501(c)(3)</dt>
-        <dd>Nonprofit, so donations are tax deductible</dd>
-      </div>
-      <div class="sponsor-fact">
-        <dt>2026–27</dt>
-        <dd>Sponsor perks run August 2026 to July 2027</dd>
-      </div>
-    </dl>
   </header>
 
-  <!-- Only tiers with companies are listed, top tier first. To add a tier,
-       copy a .tier section and use tier-sponsor, tier-supporter, or
-       tier-backer; logo slots shrink with each step down. -->
-  <section class="tiers" aria-label="Sponsor tiers">
+  <!-- Prices and perks come from the 2026-27 sponsorship packet. -->
+  <section class="tiers" aria-labelledby="tiers-heading">
     <div class="container">
-      <section class="tier tier-supporter" aria-labelledby="tier-supporter">
-        <div class="tier-head">
-          <h2 class="tier-name" id="tier-supporter">Supporter</h2>
-        </div>
-        <ul class="tier-logos">
-          <li>
-            <a class="tier-slot" href="https://www.patternlabs.ai" target="_blank" rel="noopener">
-              <img src="images/pattern-labs-logo-white.png" alt="Pattern Labs" width="1189" height="282" loading="lazy">
-              <span class="tier-slot-cta">patternlabs.ai <span aria-hidden="true">↗</span></span>
-            </a>
-          </li>
-        </ul>
-      </section>
-
-      <!-- Companies that helped with discounts or services rather than donations. -->
-      <section class="tier tier-thanks" aria-labelledby="tier-thanks">
-        <div class="tier-head">
-          <h2 class="tier-name" id="tier-thanks">Special Thanks</h2>
-        </div>
-        <ul class="tier-logos">
-          <li>
-            <a class="tier-slot" href="https://www.stickermule.com" target="_blank" rel="noopener">
-              <img src="images/stickermule-logo-white.svg" alt="Sticker Mule" width="1044" height="222" loading="lazy">
-              <span class="tier-slot-cta">stickermule.com <span aria-hidden="true">↗</span></span>
-            </a>
-          </li>
-          <li>
-            <a class="tier-slot" href="https://sendcutsend.com" target="_blank" rel="noopener">
-              <img src="images/sendcutsend-logo-white.svg" alt="SendCutSend" width="268" height="48" loading="lazy">
-              <span class="tier-slot-cta">sendcutsend.com <span aria-hidden="true">↗</span></span>
-            </a>
-          </li>
-          <li>
-            <a class="tier-slot" href="https://www.gobilda.com" target="_blank" rel="noopener">
-              <img src="images/gobilda-logo-white.svg" alt="goBILDA" width="374" height="160" loading="lazy">
-              <span class="tier-slot-cta">gobilda.com <span aria-hidden="true">↗</span></span>
-            </a>
-          </li>
-        </ul>
-      </section>
+      <h2 id="tiers-heading">Tiers</h2>
+      <p class="tiers-note">Perks run August 2026 to July 2027.</p>
+      <ul class="tier-list">
+        <li class="tier tier-sponsor">
+          <p class="tier-price">$5,000</p>
+          <div>
+            <h3 class="tier-name">Sponsor</h3>
+            <p class="tier-limit">Limit 3</p>
+          </div>
+          <div>
+            <p class="tier-includes">All Supporter perks, plus</p>
+            <ul class="tier-perks">
+              <li>Logo on every robot</li>
+              <li>Logo on banners and marketing</li>
+              <li>Email access to our 60+ members</li>
+              <li>Display space on this website</li>
+            </ul>
+          </div>
+        </li>
+        <li class="tier tier-supporter">
+          <p class="tier-price">$2,000</p>
+          <div>
+            <h3 class="tier-name">Supporter</h3>
+          </div>
+          <div>
+            <p class="tier-includes">All Backer perks, plus</p>
+            <ul class="tier-perks">
+              <li>Logo on the team shirt</li>
+              <li>Career fair at a team meeting</li>
+              <li>Member resumes on request</li>
+              <li>Help finding candidates</li>
+              <li>Thank-you on social media</li>
+            </ul>
+          </div>
+        </li>
+        <li class="tier tier-backer">
+          <p class="tier-price">$500</p>
+          <div>
+            <h3 class="tier-name">Backer</h3>
+          </div>
+          <div>
+            <ul class="tier-perks">
+              <li>Logo on this website</li>
+              <li>Tour at a team meeting</li>
+            </ul>
+          </div>
+        </li>
+      </ul>
+      <div class="actions">
+        <a class="btn btn-apply" href="mailto:curobotics@colorado.edu?subject=Sponsoring%20CU%20Robotics">Email us</a>
+        <a class="text-link" href="docs/sponsorship-packet-2026-27.pdf" target="_blank" rel="noopener">2026–27 sponsorship packet (PDF)</a>
+      </div>
     </div>
   </section>
 
+  <section class="donate band" aria-labelledby="donate-heading">
+    <figure class="donate-photo">
+      <img src="images/fleet-blue.webp" alt="Three CU Robotics robots lit blue" width="1248" height="1110" loading="lazy">
+    </figure>
+    <div class="donate-copy">
+      <h2 id="donate-heading">Donate</h2>
+      <p class="donate-lede">Any amount. CU Robotics is a 501(c)(3) nonprofit, so donations are tax deductible.</p>
+      <!-- Phones hide the QR code, since the donor is already holding one. -->
+      <div class="donate-paypal">
+        <img class="donate-qr" src="images/paypal-qr.svg" alt="QR code for the CU Robotics PayPal page" width="188" height="188">
+        <div>
+          <p class="donate-scan">Scan with your phone, or click</p>
+          <a class="btn btn-apply" href="https://paypal.me/curoboticsteam" target="_blank" rel="noopener">Donate with PayPal</a>
+        </div>
+      </div>
+      <p>To pay by check or wire, email <a href="mailto:curobotics@colorado.edu">curobotics@colorado.edu</a>.</p>
+    </div>
+  </section>
   </main>
 
   <div id="site-footer">

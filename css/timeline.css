@@ -1,54 +1,130 @@
-/* Timeline page: one ruled row per season. The year and placing lead; the
-   photo supports them. */
+/* Timeline page. Shared tokens and buttons live in styles.css. */
 .timeline-intro {
-  padding-top: clamp(2rem, 4vw, 3.5rem);
-  padding-bottom: clamp(2rem, 4vw, 3.5rem);
+  padding-top: 1.625rem;
+  border-bottom: var(--rule);
 }
 
-.timeline-lede {
-  margin-top: 1.5rem;
+.timeline-intro .page-title {
+  font-size: calc(32 * var(--vw));
 }
 
-.season-history {
-  padding-bottom: var(--section);
-}
-
-.season-entry {
+/* Steps: outlined boxes standing in front of the title. */
+.steps {
+  position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr) minmax(0, 1.4fr);
-  gap: 1.5rem 2rem;
-  align-items: start;
-  padding: 2rem 0 2.5rem;
-  border-top: var(--rule);
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  align-items: end;
+  margin-top: calc(-7 * var(--vw));
+  border-bottom: var(--rule);
+  list-style: none;
+}
+
+.steps li:not(:last-child) {
+  margin-right: -3px;
+}
+
+.steps a {
+  display: flex;
+  flex-direction: column;
+  height: calc(var(--height) * 1px);
+  padding: 1.125rem 1rem 0.875rem;
+  border: var(--rule);
+  border-bottom: 0;
+  background: var(--gold);
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.steps a:hover {
+  background: var(--ink);
+  color: var(--gold);
+}
+
+.steps a:focus-visible {
+  outline-offset: -9px;
+}
+
+.step-result {
+  font-family: var(--font-display);
+  font-size: calc(var(--size) * min(1px, 0.0695vw));
+  font-weight: 900;
+  line-height: 0.84;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+}
+
+.step-event {
+  padding-top: 0.5rem;
+  font-size: 1.125rem;
+}
+
+.step-year {
+  margin-top: auto;
+}
+
+.steps-note {
+  padding: 1.125rem 0;
+  font-weight: 600;
+}
+
+/* Seasons: the year is as wide as the photo and stands behind it. */
+.season {
+  --photo: calc(58.2 * var(--vw));
+
+  padding: clamp(3rem, 6vw, 5.5rem) 0;
+  border-bottom: var(--rule);
+}
+
+.season-layout {
+  display: grid;
+  grid-template-columns: var(--photo) minmax(0, 1fr);
+  align-items: end;
+  gap: 1.75rem calc(3 * var(--vw));
+}
+
+.season-flip .season-layout {
+  grid-template-columns: minmax(0, 1fr) var(--photo);
+}
+
+.season-flip .season-main {
+  order: 2;
 }
 
 .season-year {
-  font-size: clamp(4rem, 7vw, 7rem);
+  font-size: calc(19.9 * var(--vw));
+  white-space: nowrap;
 }
 
-.season-year-end {
+.season img {
+  position: relative;
   display: block;
-  margin-top: 0.5rem;
-  font-family: var(--font-body);
-  font-size: 1.1875rem;
-  font-weight: 600;
-  letter-spacing: 0;
-  line-height: 1.45;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.5;
+  object-fit: cover;
 }
 
-.season-caption {
-  grid-column: 2;
-  grid-row: 1;
+.season-main img {
+  margin-top: calc(-2.6 * var(--vw));
+}
+
+.season-results {
   display: grid;
-  gap: 2rem;
+  gap: 2.125rem;
+}
+
+.season-results img {
+  object-position: 60% 50%;
 }
 
 .award-place {
-  font-size: clamp(3.5rem, 5vw, 5rem);
+  font-size: clamp(3.5rem, 7vw, 6.5rem);
+  white-space: nowrap;
 }
 
 .award-first .award-place {
-  font-size: clamp(4.5rem, 8vw, 8rem);
+  font-size: clamp(4.5rem, 10vw, 9.125rem);
 }
 
 .award-event {
@@ -57,36 +133,102 @@
   font-weight: 600;
 }
 
-.season-media {
-  grid-column: 3;
-  grid-row: 1;
+/* The first two seasons have no photos, so they share a row. */
+.seasons-early {
   display: grid;
-  gap: 0.9rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 100rem;
+  margin: 0 auto;
 }
 
-.season-media img {
-  display: block;
-  width: 100%;
-  height: auto;
+.season-early {
+  padding: clamp(2.5rem, 4vw, 3.75rem) var(--gutter) clamp(3rem, 6vw, 5.5rem);
 }
 
-.season-card-text .season-caption {
-  grid-column: 2 / -1;
+.season-early + .season-early {
+  border-left: var(--rule);
 }
 
-@media (max-width: 860px) {
-  .season-entry {
+.season-early .season-year {
+  margin-bottom: 1.5rem;
+  font-size: calc(14.6 * var(--vw));
+}
+
+.season-early .award-place {
+  font-size: clamp(3.5rem, 5vw, 4.5rem);
+}
+
+@media (max-width: 760px) {
+  .timeline-intro .page-title {
+    font-size: 30.9vw;
+  }
+
+  .steps {
+    margin-top: -5vw;
+  }
+
+  .steps a {
+    height: calc(var(--height) * 0.62px);
+    padding: 0.55rem 0.3rem 0.45rem;
+    font-size: 1rem;
+  }
+
+  .step-result {
+    font-size: calc(var(--size) * 0.25px);
+    white-space: nowrap;
+  }
+
+  /* No room for these in a narrow step; the seasons below say the same. */
+  .step-event,
+  .step-year span,
+  .steps li:nth-child(-n + 2) .step-result {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .season-layout,
+  .season-flip .season-layout {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .season-caption,
-  .season-card-text .season-caption,
-  .season-media {
-    grid-column: 1;
-    grid-row: auto;
+  .season-flip .season-main {
+    order: 0;
   }
 
-  .season-media {
-    order: 1;
+  .season-year,
+  .season-early .season-year {
+    font-size: 31vw;
+  }
+
+  .season img {
+    aspect-ratio: 1.33;
+  }
+
+  .season-main img {
+    margin-top: -4vw;
+  }
+
+  .award-place {
+    font-size: 4.5rem;
+  }
+
+  .award-first .award-place {
+    font-size: min(27vw, 7rem);
+  }
+
+  .seasons-early {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .season-early + .season-early {
+    border-top: var(--rule);
+    border-left: 0;
+  }
+
+  .season-early .award-place {
+    font-size: min(14.4vw, 4.5rem);
   }
 }
