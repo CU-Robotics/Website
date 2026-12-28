@@ -45,11 +45,12 @@
   font-weight: 600;
 }
 
-/* White behind the QR modules keeps them easy to scan. */
+/* White behind the QR modules keeps them easy to scan. The black margin
+   around the code is the same on every side. */
 .intro-card-donate {
   align-items: center;
   gap: 1.25rem;
-  padding-right: 1.75rem;
+  padding: 1rem 1.75rem 1rem 1rem;
   background: var(--ink);
   color: var(--gold);
 }
