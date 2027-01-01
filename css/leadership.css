@@ -2,20 +2,19 @@
 
 /* President: the portrait overlaps the bottom of the title. */
 .president {
-  padding-top: 1.625rem;
-  padding-bottom: 2.5rem;
-}
+  --title-size: calc(24 * var(--vw));
+  --overlap: calc(5.2 * var(--vw));
+  --photo-width: min(37vw, 33.75rem);
 
-.president .page-title {
-  font-size: calc(24 * var(--vw));
+  padding-bottom: 2.5rem;
 }
 
 .president-photo {
   position: relative;
   display: block;
-  width: min(37vw, 33.75rem);
+  width: min(var(--photo-width), max(16rem, var(--room)));
   height: auto;
-  margin: calc(-5.2 * var(--vw)) auto 0;
+  margin: calc(-1 * var(--overlap)) auto 0;
   box-shadow: 0 0 0 8px var(--gold);
 }
 
@@ -189,8 +188,8 @@
 /* Too narrow for the name to sit beside the portrait, or for two subteams
    to share a row. */
 @media (max-width: 1180px) {
-  .president-photo {
-    width: 50vw;
+  .president {
+    --photo-width: 50vw;
   }
 
   .president-info {
@@ -213,13 +212,13 @@
 }
 
 @media (max-width: 760px) {
-  .president .page-title {
-    font-size: 23.2vw;
+  .president {
+    --title-size: 23.2vw;
+    --overlap: 2vw;
+    --photo-width: 100%;
   }
 
   .president-photo {
-    width: 100%;
-    margin-top: -2vw;
     box-shadow: 0 0 0 5px var(--gold);
   }
 

@@ -1,22 +1,26 @@
 /* Homepage. Shared tokens, navigation, buttons and footer live in styles.css. */
 
-/* Hero: the name across the top, the robot moving in front of it. */
+/* Hero: the name across the top, the robot moving in front of it. "CU Robotics"
+   is about 4.2em wide, so --title-size fills the page edge to edge. */
 .hero {
-  padding-top: 1.625rem;
+  --title-size: min(22.5vw, 22.6rem);
+  --overlap: min(5.4vw, 5.4rem);
+  --robot-width: min(39vw, 45rem);
+
   padding-bottom: 2.5rem;
 }
 
-/* "CU Robotics" is about 4.2em wide; this fills the page edge to edge. */
 .hero h1 {
   margin-left: -0.02em;
-  font-size: min(22.5vw, 22.6rem);
   white-space: nowrap;
 }
 
+/* 900 / 1015 is the shape of the robot images. */
 .hero-robot {
   position: relative;
-  width: min(39vw, 45rem);
-  margin: max(-5.4vw, -5.4rem) auto 0;
+  width: min(var(--robot-width), max(18rem, var(--room) * 900 / 1015));
+  max-width: 100%;
+  margin: calc(-1 * var(--overlap)) auto 0;
 }
 
 .hero-robot img {
@@ -216,8 +220,8 @@
 
 /* Too narrow for the text to sit beside the robot, so it goes below. */
 @media (max-width: 1240px) {
-  .hero-robot {
-    width: 52vw;
+  .hero {
+    --robot-width: 52vw;
   }
 
   .hero-foot {
@@ -226,14 +230,10 @@
 }
 
 @media (max-width: 760px) {
-  .hero h1 {
-    font-size: 21.6vw;
-  }
-
-  .hero-robot {
-    width: 96vw;
-    max-width: 100%;
-    margin-top: -3vw;
+  .hero {
+    --title-size: 21.6vw;
+    --robot-width: 96vw;
+    --overlap: 3vw;
   }
 
   .hero-foot {
