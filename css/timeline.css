@@ -1,20 +1,23 @@
 /* Timeline page. Shared tokens and buttons live in styles.css. */
 .timeline-intro {
-  padding-top: 1.625rem;
+  --title-size: calc(32 * var(--vw));
+  --overlap: calc(7 * var(--vw));
+  --step-scale: 1px;
+
+  /* The tallest step is 480, and the note below the steps takes 4rem. */
+  --step-unit: min(var(--step-scale), (var(--room) - 4rem) / 480);
+
   border-bottom: var(--rule);
 }
 
-.timeline-intro .page-title {
-  font-size: calc(32 * var(--vw));
-}
-
-/* Steps: outlined boxes standing in front of the title. */
+/* Steps: outlined boxes standing in front of the title. They get shorter in
+   short windows, but never shorter than their text. */
 .steps {
   position: relative;
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
   align-items: end;
-  margin-top: calc(-7 * var(--vw));
+  margin-top: calc(-1 * var(--overlap));
   border-bottom: var(--rule);
   list-style: none;
 }
@@ -26,7 +29,7 @@
 .steps a {
   display: flex;
   flex-direction: column;
-  height: calc(var(--height) * 1px);
+  min-height: calc(var(--height) * var(--step-unit));
   padding: 1.125rem 1rem 0.875rem;
   border: var(--rule);
   border-bottom: 0;
@@ -47,7 +50,7 @@
 
 .step-result {
   font-family: var(--font-display);
-  font-size: calc(var(--size) * min(1px, 0.0695vw));
+  font-size: calc(var(--size) * min(1px, 0.0695vw, max(0.5px, 1.8 * var(--step-unit))));
   font-weight: 900;
   line-height: 0.84;
   letter-spacing: -0.015em;
@@ -159,16 +162,13 @@
 }
 
 @media (max-width: 760px) {
-  .timeline-intro .page-title {
-    font-size: 30.9vw;
-  }
-
-  .steps {
-    margin-top: -5vw;
+  .timeline-intro {
+    --title-size: 30.9vw;
+    --overlap: 5vw;
+    --step-scale: 0.62px;
   }
 
   .steps a {
-    height: calc(var(--height) * 0.62px);
     padding: 0.55rem 0.3rem 0.45rem;
     font-size: 1rem;
   }

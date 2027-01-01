@@ -1,17 +1,19 @@
 /* Sponsors page. Shared tokens and buttons live in styles.css. */
 .sponsors-intro {
-  padding-top: 1.625rem;
-}
+  --title-size: calc(27.7 * var(--vw));
+  --overlap: calc(5 * var(--vw));
 
-.sponsors-intro .page-title {
-  font-size: calc(27.7 * var(--vw));
+  /* Heights of the two rows of logos. In short windows they share what is
+     left after the two labels, which take 6.5rem. */
+  --main-row: min(clamp(13.75rem, 21vw, 18.75rem), max(6.25rem, 0.58 * (var(--room) - 6.5rem)));
+  --thanks-row: min(clamp(8.125rem, 12vw, 11rem), max(5rem, 0.42 * (var(--room) - 6.5rem)));
 }
 
 /* Current sponsors: a black wall in front of the title, split from it by a
    gold line. */
 .sponsor-wall {
   position: relative;
-  margin-top: calc(-5 * var(--vw));
+  margin-top: calc(-1 * var(--overlap));
   box-shadow: 0 -8px 0 var(--gold);
 }
 
@@ -34,7 +36,7 @@
 .wall-logos a {
   display: grid;
   place-items: center;
-  height: clamp(8.125rem, 12vw, 11rem);
+  height: var(--thanks-row);
   padding: 0 1.5rem;
 }
 
@@ -45,15 +47,15 @@
 .wall-logos img {
   display: block;
   width: auto;
-  height: var(--logo-height);
+  height: min(var(--logo-height), 0.65 * var(--thanks-row));
 }
 
 .wall-main .wall-logos a {
-  height: clamp(13.75rem, 21vw, 18.75rem);
+  height: var(--main-row);
 }
 
 .wall-main .wall-logos img {
-  width: min(80%, 47.5rem);
+  width: min(80%, 47.5rem, 2.6 * var(--main-row));
   height: auto;
 }
 
@@ -180,25 +182,20 @@
 }
 
 @media (max-width: 760px) {
-  .sponsors-intro .page-title {
-    font-size: 26.7vw;
+  /* The logos stack here, so the rows keep a fixed height. */
+  .sponsors-intro {
+    --title-size: 26.7vw;
+    --overlap: 2.4vw;
+    --main-row: 9.5rem;
+    --thanks-row: 6.5rem;
   }
 
   .sponsor-wall {
-    margin-top: -2.4vw;
     box-shadow: 0 -5px 0 var(--gold);
   }
 
   .wall-label {
     padding: 1rem 1.125rem 0;
-  }
-
-  .wall-logos a {
-    height: 6.5rem;
-  }
-
-  .wall-main .wall-logos a {
-    height: 9.5rem;
   }
 
   .tier {

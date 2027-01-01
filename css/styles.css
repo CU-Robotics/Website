@@ -309,6 +309,22 @@ button:focus-visible {
   white-space: nowrap;
 }
 
+/* The top of each page: a title with something standing in front of it. Each
+   page sets --title-size, and --overlap for how far the thing in front covers
+   the title. --room is the window height left for that thing, so that all of
+   it shows before scrolling. 0.84 is the title's line height, and 1rem stays
+   clear at the bottom. */
+.page-top {
+  --top-gap: 1.625rem;
+  --room: calc(100svh - var(--nav-height) - var(--top-gap) - 0.84 * var(--title-size) + var(--overlap) - 1rem);
+
+  padding-top: var(--top-gap);
+}
+
+.page-top h1 {
+  font-size: var(--title-size);
+}
+
 /* Portraits: used on the homepage and the leadership page. */
 .leader-card {
   display: flex;
